@@ -2,75 +2,134 @@
 <html lang="uz">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Sabzi Eco App</title>
+
+    <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/2316/2316719.png">
+    <link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/2316/2316719.png">
+    
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
     <style>
-        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #FFD700; margin: 0; padding: 20px; color: #000; }
-        .card { background: white; border-radius: 20px; padding: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.2); margin-bottom: 20px; border: 2px solid #000; }
-        h1 { text-align: center; font-size: 28px; text-transform: uppercase; letter-spacing: 3px; margin-bottom: 30px; font-weight: 900; text-shadow: 2px 2px #fff; }
-        label { font-weight: bold; display: block; margin-top: 15px; text-transform: uppercase; font-size: 12px; }
-        input { width: 100%; padding: 15px; margin: 10px 0; border: 2px solid #000; border-radius: 12px; box-sizing: border-box; font-size: 16px; outline: none; }
-        input:focus { background-color: #fff9d1; }
-        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px; }
-        .type-btn { border: 2px solid #000; padding: 15px 10px; border-radius: 15px; text-align: center; cursor: pointer; background: #fff; font-weight: bold; transition: 0.2s; font-size: 14px; }
-        .type-btn.active { background: #000; color: #FFD700; transform: scale(0.95); }
-        .main-btn { background: #000; color: #FFD700; width: 100%; padding: 20px; border: none; border-radius: 15px; font-weight: bold; font-size: 20px; cursor: pointer; margin-top: 25px; box-shadow: 0 5px 0 #444; }
-        .main-btn:active { transform: translateY(4px); box-shadow: none; }
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #FFD700; /* Sariq fon */
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container {
+            background: white;
+            padding: 25px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            width: 100%;
+            max-width: 400px;
+            box-sizing: border-box;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 26px;
+            margin-bottom: 20px;
+            color: #333;
+            font-weight: 900;
+        }
+
+        label {
+            font-weight: bold;
+            display: block;
+            margin-top: 15px;
+            margin-bottom: 5px;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 10px;
+            border: 2px solid #eee;
+            border-radius: 15px;
+            box-sizing: border-box;
+            font-size: 16px;
+        }
+
+        .grid-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .type-btn {
+            background: #f8f8f8;
+            border: 2px solid #eee;
+            padding: 12px;
+            border-radius: 15px;
+            text-align: center;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .type-btn.active {
+            background: #FFD700;
+            border-color: #333;
+        }
+
+        #submit-btn {
+            width: 100%;
+            background: #333;
+            color: #FFD700;
+            border: none;
+            padding: 18px;
+            border-radius: 20px;
+            font-size: 18px;
+            font-weight: bold;
+            margin-top: 25px;
+        }
     </style>
 </head>
 <body>
+
     <h1>SABZI ECO</h1>
-    
-    <div class="card">
-        <label>🏪 Do'kon nomi:</label>
+
+    <div class="container">
+        <label>🏪 DO'KON NOMI:</label>
         <input type="text" id="shop_name" placeholder="Masalan: Safia">
-        
-        <label>🥕 Sabzi turi:</label>
-        <div class="grid" id="type_grid">
-            <div class="type-btn" onclick="setType(this, 'Ideal Sariq')">✨ Ideal (Sariq)</div>
-            <div class="type-btn" onclick="setType(this, 'Ideal Qizil')">✨ Ideal (Qizil)</div>
-            <div class="type-btn" onclick="setType(this, 'Upakovka Sariq')">📦 Upakovka (Sariq)</div>
-            <div class="type-btn" onclick="setType(this, 'To\'g\'ralgan')">🥗 To'g'ralgan</div>
-            <div class="type-btn" onclick="setType(this, 'Atxot')">🗑️ Atxot</div>
-            <div class="type-btn" onclick="setType(this, 'Mayda')">📏 Mayda</div>
+
+        <label>🥕 SABZI TURI:</label>
+        <div class="grid-buttons">
+            <div class="type-btn" onclick="selectType(this, 'Ideal (Sariq)')">Ideal (Sariq)</div>
+            <div class="type-btn" onclick="selectType(this, 'Ideal (Qizil)')">Ideal (Qizil)</div>
+            <div class="btn-type" onclick="selectType(this, 'Upakovka')">Upakovka</div>
+            <div class="btn-type" onclick="selectType(this, 'To\'g\'ralgan')">To'g'ralgan</div>
         </div>
 
-        <label>⚖️ Miqdori (kg):</label>
-        <input type="number" id="weight" min="10" value="10">
-    </div>
+        <label>⚖️ MIQDORI (KG):</label>
+        <input type="number" id="weight" placeholder="0.00">
 
-    <button class="main-btn" onclick="sendOrder()">TASDIQLASH VA TO'LOV</button>
+        <button id="submit-btn" onclick="sendData()">TASDIQLASH</button>
+    </div>
 
     <script>
         let tg = window.Telegram.WebApp;
         tg.expand();
         let selectedType = "";
 
-        function setType(element, type) {
-            selectedType = type;
-            let btns = document.querySelectorAll('.type-btn');
-            btns.forEach(b => b.classList.remove('active'));
+        function selectType(element, type) {
+            document.querySelectorAll('.type-btn').forEach(btn => btn.classList.remove('active'));
             element.classList.add('active');
-            tg.HapticFeedback.impactOccurred('medium');
+            selectedType = type;
         }
 
-        function sendOrder() {
+        function sendData() {
             let shop = document.getElementById('shop_name').value;
             let weight = document.getElementById('weight').value;
+            if (!shop  !selectedType  !weight) return alert("Hamma joyni to'ldiring!");
 
-            if(!shop  !selectedType  weight < 10) {
-                tg.showAlert("Iltimos, hamma maydonlarni to'ldiring!");
-                return;
-            }
-
-            let data = {
-                shop: shop,
-                type: selectedType,
-                weight: weight
-            };
-
-            tg.sendData(JSON.stringify(data));
+            tg.sendData(JSON.stringify({shop, type: selectedType, weight}));
+            tg.close();
         }
     </script>
 </body>
